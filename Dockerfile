@@ -3,6 +3,15 @@
 # Fast, general-purpose Debian web terminal.
 # Optimised for Railway's small instances: no compilers, no docs, no system-info package,
 # one apt layer, and a startup guard that fails closed instead of exposing a root shell.
+#
+# PURPOSE - EDUCATIONAL USE ONLY.
+# This image exists for learning and practising Linux: the shell, package management,
+# permissions, scripting and networking, inside a disposable environment you control.
+# It is not a tool for bypassing access controls, quotas, paywalls, rate limits or
+# network restrictions, and it must not be used to break any law or any provider's
+# terms of service. A password-protected root shell exposed to the internet is your
+# responsibility to secure and to use lawfully.
+# Users are expected to comply with all applicable laws and with Railway's terms.
 
 FROM debian:bookworm-slim
 
