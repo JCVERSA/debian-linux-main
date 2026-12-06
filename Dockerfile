@@ -57,7 +57,7 @@ RUN apt-get update && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Fail the build if the binary cannot run here, instead of shipping a broken image.
-RUN wget -qO /usr/local/bin/ttyd \
+RUN wget -O /usr/local/bin/ttyd \
         "https://github.com/tsl0922/ttyd/releases/download/${TTYD_VERSION}/ttyd.x86_64" && \
     chmod 0755 /usr/local/bin/ttyd && \
     /usr/local/bin/ttyd --version
@@ -117,9 +117,11 @@ if [ ! -d "$CWD" ]; then
     fail "TERMINAL_CWD is not a directory: $CWD"
 fi
 
+# No --interface flag on purpose: ttyd's default (no iface) makes libwebsockets bind every
+# interface, which is what Railway needs. Passing an IP address here is undocumented
+# behaviour and would turn a start-up guess into a start-up failure.
 exec /usr/local/bin/ttyd \
     --port "$PORT" \
-    --interface 0.0.0.0 \
     --credential "$USERNAME:$PASSWORD" \
     --max-clients "$MAX_CLIENTS" \
     --cwd "$CWD" \
