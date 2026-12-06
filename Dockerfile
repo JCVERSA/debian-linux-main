@@ -93,10 +93,6 @@ case "$PASSWORD" in
     -*) fail "PASSWORD must not start with '-'" ;;
 esac
 
-if [ "${#PASSWORD}" -lt 12 ]; then
-    fail "PASSWORD must be at least 12 characters - it guards a root shell"
-fi
-
 # ttyd 1.7.x base64-encodes the whole credential into a fixed 256-byte buffer.
 if [ "$(( ${#USERNAME} + ${#PASSWORD} ))" -gt 170 ]; then
     fail "USERNAME plus PASSWORD must be at most 170 characters"
