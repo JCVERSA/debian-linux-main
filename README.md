@@ -3,7 +3,7 @@
 **A full Debian Bookworm Linux terminal in your browser — no SSH, no VPS, no local install.
 Deploy in one click.**
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/debian-web-terminal)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/Z5QDGI?referralCode=ymuZUB&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
 ![Debian Bookworm](https://img.shields.io/badge/Debian-Bookworm-d70751?logo=debian)
 ![Docker](https://img.shields.io/badge/Docker-Supported-blue?logo=docker)
@@ -113,7 +113,7 @@ deployment yourself.
 
 ## Deploy in Under 2 Minutes
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/debian-web-terminal)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/Z5QDGI?referralCode=ymuZUB&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
 1. Click **Deploy on Railway** — the container builds automatically (~1 minute)
 2. Set `USERNAME` and `PASSWORD` in the Variables tab to secure your terminal
@@ -196,7 +196,7 @@ Railway is a singular platform to deploy your infrastructure stack. It handles D
 HTTPS, environment variables, persistent volumes, and scaling — so you get a browser-accessible
 Linux terminal in under two minutes with zero server administration and no SSH to manage.
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/debian-web-terminal)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/Z5QDGI?referralCode=ymuZUB&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
 ---
 
@@ -211,7 +211,7 @@ your `USERNAME` / `PASSWORD` and drops you straight into the shell.
 
 ## Resources
 
-- [Railway Template](https://railway.com/deploy/debian-web-terminal) — one-click deploy
+- [Railway Template](https://railway.com/deploy/Z5QDGI?referralCode=ymuZUB&utm_medium=integration&utm_source=template&utm_campaign=generic) — one-click deploy
 - [ttyd](https://github.com/tsl0922/ttyd) — the web terminal server
 - [Debian Bookworm image](https://hub.docker.com/_/debian) — official base image
 - [Railway Volumes](https://docs.railway.com/volumes) — persistent storage setup
