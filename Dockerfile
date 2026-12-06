@@ -63,6 +63,11 @@ RUN wget -O /usr/local/bin/ttyd \
     /usr/local/bin/ttyd --version
 
 # Startup guard, generated at build time so the repository stays a single file.
+# Note on the credential length check below: ttyd 1.7.x base64-encodes the whole
+# "user:pass" string into a fixed 256-byte stack buffer (src/server.c, case 'c') and does
+# not check the return value, so an over-long credential is silently truncated and the
+# server would then never accept the password you typed. 170 bytes of cleartext encodes to
+# 228 characters, which still fits; the guard keeps us away from the boundary.
 # The heredoc is quoted, so nothing is expanded at build time. It validates the credentials
 # and then execs ttyd, which therefore runs as PID 1 and receives SIGTERM directly.
 RUN cat > /usr/local/bin/entrypoint.sh <<'ENTRYPOINT'
@@ -120,6 +125,8 @@ exec /usr/local/bin/ttyd \
     --port "$PORT" \
     --credential "$USERNAME:$PASSWORD" \
     --max-clients "$MAX_CLIENTS" \
+    --check-origin \
+    --debug 3 \
     --cwd "$CWD" \
     "$@"
 ENTRYPOINT
